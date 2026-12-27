@@ -1,0 +1,22 @@
+[package]
+name = "piccalilli"
+version = "0.0.0"
+edition = "2024"
+description = "An infrastructure engine in Rust: plans and applies Pkl programs with Terraform providers"
+license = "MIT"
+repository = "https://github.com/radiosilence/piccalilli"
+readme = "README.md"
+keywords = ["pkl", "infrastructure", "terraform", "iac"]
+categories = ["development-tools"]
+include = ["/src", "/pkl", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

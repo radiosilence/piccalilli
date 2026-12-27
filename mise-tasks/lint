@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Formatting, clippy and docs with warnings as errors, the changelog's fragments, the workflows and the scripts"
+set -euo pipefail
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
+mise run changelog --lint
+actionlint
+shellcheck mise-tasks/*
